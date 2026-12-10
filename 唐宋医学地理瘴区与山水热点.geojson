@@ -1,0 +1,240 @@
+{
+  "type": "FeatureCollection",
+  "name": "Medical_Geography_Miasma_vs_Landscape",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.642,
+          24.632
+        ]
+      },
+      "properties": {
+        "name": "昭州（大法场）",
+        "modern": "广西平乐",
+        "zone_type": "重瘴区（医史定级）",
+        "level": "大法场",
+        "source": "周去非《岭外代答》；邹浩《道乡集》",
+        "desc": "“昭州与湖南、静江接境，士夫指以为大法场，言杀人之多也……水土毒尔。”"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.23,
+          22.692
+        ]
+      },
+      "properties": {
+        "name": "新州（大法场）",
+        "modern": "广东新兴",
+        "zone_type": "重瘴区（医史定级）",
+        "level": "大法场",
+        "source": "周去非《岭外代答》；邵伯温《邵氏闻见录》",
+        "desc": "“广东以新州为大法场”；“蔡确罪尤大，贬死新州”。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.789,
+          22.172
+        ]
+      },
+      "properties": {
+        "name": "春州（至者必死→改阳春县）",
+        "modern": "广东阳春",
+        "zone_type": "重瘴区（医史定级）",
+        "level": "极重瘴/制度改良点",
+        "source": "《宋史·地理志六》；《夷坚志》；《癸辛杂识》",
+        "desc": "“春、梅诸州，炎疠颇甚，许土人领任”；元丰六年改春州为阳春县。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.122,
+          24.289
+        ]
+      },
+      "properties": {
+        "name": "梅州/程乡（粤东重瘴山区）",
+        "modern": "广东梅州",
+        "zone_type": "重瘴区（医史定级）",
+        "level": "重瘴山区",
+        "source": "《宋史·地理志六》；杨万里《入程乡县界》",
+        "desc": "“春、梅诸州，炎疠颇甚”；杨万里记“程乡毒雾噀人腥”。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.326,
+          22.583
+        ]
+      },
+      "properties": {
+        "name": "北流鬼门关（十人九不还）",
+        "modern": "广西北流",
+        "zone_type": "重瘴区（医史定级）",
+        "level": "唐代死亡地标",
+        "source": "《旧唐书·地理志四》；沈佺期《入鬼门关》",
+        "desc": "“其南尤多瘴疠，去者罕得生还，谚曰：鬼门关，十人九不还。”"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.207,
+          21.665
+        ]
+      },
+      "properties": {
+        "name": "廉州瘴江（青草/黄茅瘴）",
+        "modern": "广西合浦",
+        "zone_type": "重瘴区（医史定级）",
+        "level": "岁时分型地标",
+        "source": "《元和郡县图志》；《旧唐书》；《方舆胜览》",
+        "desc": "“春谓青草瘴，秋谓黄茅瘴……土人谙则不为病。”"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.415,
+          24.186
+        ]
+      },
+      "properties": {
+        "name": "英州（小法场/英石产地）",
+        "modern": "广东英德",
+        "zone_type": "过渡分化区",
+        "level": "小法场兼英石产地",
+        "source": "周去非《岭外代答》；陆游《老学庵笔记》",
+        "desc": "一面被称“小法场”，一面所产英石“质温润苍翠，叩之声如金玉”。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.855,
+          21.919
+        ]
+      },
+      "properties": {
+        "name": "高窦雷化（说着也怕）",
+        "modern": "粤西茂名一带",
+        "zone_type": "重瘴区（医史定级）",
+        "level": "民间恐瘴谚语区",
+        "source": "乐史《太平寰宇记》引《图经》",
+        "desc": "“高、窦、雷、化，俗有‘说着也怕’之谚”（南宋周去非实证琼管廉雷化反轻）。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.299,
+          25.274
+        ]
+      },
+      "properties": {
+        "name": "桂林/静江府（无瘴·天下第一）",
+        "modern": "广西桂林",
+        "zone_type": "无瘴/山水定型核心",
+        "level": "山水甲天下",
+        "source": "杜甫；柳宗元；黄庭坚；范成大；王正功",
+        "desc": "“二广惟桂林无之”；“桂山之奇，宜为天下第一”；1201年“桂林山水甲天下”。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.416,
+          23.111
+        ]
+      },
+      "properties": {
+        "name": "惠州（白鹤峰·可歇可居）",
+        "modern": "广东惠州",
+        "zone_type": "无瘴/山水定型核心",
+        "level": "可居典范与方志景物",
+        "source": "苏轼《东坡志林》；《舆地纪胜》卷九十九",
+        "desc": "“日啖荔枝三百颗，不辞长作岭南人”；《舆地纪胜》单设景物条以苏轼加冕白鹤峰。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.623,
+          23.657
+        ]
+      },
+      "properties": {
+        "name": "潮州（文物不殊于上国）",
+        "modern": "广东潮州",
+        "zone_type": "无瘴/山水定型核心",
+        "level": "海滨邹鲁/奥区",
+        "source": "陈尧佐；祝穆《方舆胜览》卷三十六",
+        "desc": "“海滨邹鲁是潮阳”；“文物不殊于上国”。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.264,
+          23.129
+        ]
+      },
+      "properties": {
+        "name": "广州（番禺商埠·无瘴都市）",
+        "modern": "广东广州",
+        "zone_type": "无瘴/山水定型核心",
+        "level": "市舶都市口岸",
+        "source": "《武经总要》；《萍洲可谈》；岳珂《桯史》",
+        "desc": "“控外海诸国，有市舶之利”；《桯史》蕃坊繁盛全篇无瘴语。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.188,
+          23.738
+        ]
+      },
+      "properties": {
+        "name": "清远峡/韶州（北江山水画廊）",
+        "modern": "广东清远/韶关",
+        "zone_type": "无瘴/山水定型核心",
+        "level": "唐宋北江审美廊道",
+        "source": "沈佺期；宋之问；张说；杨万里",
+        "desc": "从初唐“良候斯为美”到南宋杨万里“成此一川玉”“好山好水看不足”。"
+      }
+    }
+  ]
+}

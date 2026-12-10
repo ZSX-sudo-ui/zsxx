@@ -1,0 +1,1098 @@
+{
+  "type": "FeatureCollection",
+  "name": "Core8_Nodes_Chronicle",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.015,
+          25.77
+        ]
+      },
+      "properties": {
+        "author": "韩愈",
+        "trip_label": "韩愈（803贬阳山）",
+        "era": "中唐",
+        "color": "#B83B2E",
+        "is_remote": false,
+        "step": 1,
+        "year": "803年冬",
+        "office": "监察御史贬",
+        "place": "郴州（入岭北站）",
+        "modern": "湖南郴州",
+        "stage": "初次南贬越骑田岭前站",
+        "polarity": "严冬赴贬",
+        "works": "赴阳山道中",
+        "quote": "贞元十九年冬，坐论宫市与天旱人饥，自京师南经郴州越岭赴阳山。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.641,
+          24.465
+        ]
+      },
+      "properties": {
+        "author": "韩愈",
+        "trip_label": "韩愈（803贬阳山）",
+        "era": "中唐",
+        "color": "#B83B2E",
+        "is_remote": false,
+        "step": 2,
+        "year": "803—805年",
+        "office": "连州阳山令",
+        "place": "连州阳山",
+        "modern": "广东清远阳山",
+        "stage": "贬阳山令（公私分化）",
+        "polarity": "由惧转清",
+        "works": "《答窦秀才书》《同冠峡》《县斋读书》《送区册序》",
+        "quote": "书信叹“瘴疠侵加，喘喘焉无以冀朝夕”；闲居诗却云“清泉洁尘襟”“无心思岭北”。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.356,
+          25.128
+        ]
+      },
+      "properties": {
+        "author": "韩愈",
+        "trip_label": "韩愈（819北江出海赴潮州）",
+        "era": "中唐",
+        "color": "#D94336",
+        "is_remote": false,
+        "step": 3,
+        "year": "819年二月",
+        "office": "刑部侍郎贬",
+        "place": "乐昌泷水",
+        "modern": "广东韶关乐昌",
+        "stage": "过陕西蓝关南下越五岭入泷水",
+        "polarity": "恐惧峰值",
+        "works": "《左迁至蓝关示侄孙湘》《泷吏》",
+        "quote": "好收吾骨瘴江边；恶溪瘴独聚，雷电常汹汹。潮州底处所，有罪乃窜流。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.597,
+          24.81
+        ]
+      },
+      "properties": {
+        "author": "韩愈",
+        "trip_label": "韩愈（819北江出海赴潮州）",
+        "era": "中唐",
+        "color": "#D94336",
+        "is_remote": false,
+        "step": 4,
+        "year": "819年二月",
+        "office": "潮州刺史（赴任）",
+        "place": "韶州（曲江）",
+        "modern": "广东韶关",
+        "stage": "过韶州顺北江南下",
+        "polarity": "贬途惊惧",
+        "works": "《过始兴江口感怀》",
+        "quote": "顺浈水入北江南下清远峡山。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.51,
+          23.06
+        ]
+      },
+      "properties": {
+        "author": "韩愈",
+        "trip_label": "韩愈（819北江出海赴潮州）",
+        "era": "中唐",
+        "color": "#D94336",
+        "is_remote": false,
+        "step": 5,
+        "year": "819年三月",
+        "office": "潮州刺史（赴任）",
+        "place": "广州扶胥海口（虎门）",
+        "modern": "广东广州黄埔/珠江口",
+        "stage": "经清远峡至广州海口出海（遇飓风）",
+        "polarity": "海涛瘴雾",
+        "works": "《潮州刺史谢上表》《南海神庙碑》",
+        "quote": "过海口，下恶水，涛泷壮猛，难计程期；飓风鳄鱼，患祸不测。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.36,
+          22.66
+        ]
+      },
+      "properties": {
+        "author": "韩愈",
+        "trip_label": "韩愈（819北江出海赴潮州）",
+        "era": "中唐",
+        "color": "#D94336",
+        "is_remote": false,
+        "step": 6,
+        "year": "819年三月",
+        "office": "潮州刺史（赴任）",
+        "place": "惠来/海丰沿海（海道）",
+        "modern": "广东汕尾沿海",
+        "stage": "出珠江口沿南海海岸东渡潮州",
+        "polarity": "涛泷险渡",
+        "works": "《潮州刺史谢上表》",
+        "quote": "据钱仲联《韩昌黎诗系年集释》与《唐宋文学编年地图》，由广州海口乘海舟东行至潮。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.622,
+          23.657
+        ]
+      },
+      "properties": {
+        "author": "韩愈",
+        "trip_label": "韩愈（819北江出海赴潮州）",
+        "era": "中唐",
+        "color": "#D94336",
+        "is_remote": false,
+        "step": 7,
+        "year": "819年三—十月",
+        "office": "潮州刺史",
+        "place": "潮州",
+        "modern": "广东潮州",
+        "stage": "抵潮州上谢表并驱鳄兴学",
+        "polarity": "表文求哀 ↔ 治潮开文教",
+        "works": "《潮州刺史谢上表》《祭鳄鱼文》《初南食》",
+        "quote": "表文极言“毒雾瘴氛，与魑魅为群”；治潮则驱鳄延师，奠定潮阳“海滨邹鲁”之基。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.613,
+          26.42
+        ]
+      },
+      "properties": {
+        "author": "柳宗元",
+        "trip_label": "柳宗元（815永→桂→柳）",
+        "era": "中唐",
+        "color": "#734284",
+        "is_remote": false,
+        "step": 1,
+        "year": "805—815年",
+        "office": "永州司马",
+        "place": "永州",
+        "modern": "湖南永州",
+        "stage": "南贬十年（《永州八记》）",
+        "polarity": "幽愤蓄势",
+        "works": "《永州八记》",
+        "quote": "永贞革新失败贬永州十年，元和十年春召还长安复贬柳州。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.671,
+          25.611
+        ]
+      },
+      "properties": {
+        "author": "柳宗元",
+        "trip_label": "柳宗元（815永→桂→柳）",
+        "era": "中唐",
+        "color": "#734284",
+        "is_remote": false,
+        "step": 2,
+        "year": "815年六月",
+        "office": "柳州刺史（赴任）",
+        "place": "兴安灵渠",
+        "modern": "广西桂林兴安",
+        "stage": "由湘水入灵渠转漓江入岭南",
+        "polarity": "南下转折",
+        "works": "赴柳道中",
+        "quote": "循湘桂黄金水道过灵渠进入广南西路。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.299,
+          25.274
+        ]
+      },
+      "properties": {
+        "author": "柳宗元",
+        "trip_label": "柳宗元（815永→桂→柳）",
+        "era": "中唐",
+        "color": "#734284",
+        "is_remote": false,
+        "step": 3,
+        "year": "815年六月",
+        "office": "柳州刺史（赴任）",
+        "place": "桂州",
+        "modern": "广西桂林",
+        "stage": "经桂南下与桂山命名",
+        "polarity": "灵山破冰 ↔ 瘴云似墨",
+        "works": "《桂州訾家洲亭记》《别舍弟宗一》",
+        "quote": "桂州多灵山，发地峭坚，林立四野 ↔ 桂岭瘴来云似墨。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.416,
+          24.325
+        ]
+      },
+      "properties": {
+        "author": "柳宗元",
+        "trip_label": "柳宗元（815永→桂→柳）",
+        "era": "中唐",
+        "color": "#734284",
+        "is_remote": false,
+        "step": 4,
+        "year": "815—819年",
+        "office": "柳州刺史",
+        "place": "柳州",
+        "modern": "广西柳州",
+        "stage": "刺柳四年直至卒于任上",
+        "polarity": "尖山割肠 ↔ “可游”命名",
+        "works": "《与浩初上人同看山》《柳州山水近治可游者记》《柳州东亭记》",
+        "quote": "海畔尖山似剑铓，秋来处处割愁肠 ↔ 首以“可游”重新命名蛮荒州治山水。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.366,
+          22.817
+        ]
+      },
+      "properties": {
+        "author": "柳宗元",
+        "trip_label": "柳宗元遥记邕州（非亲历）",
+        "era": "中唐",
+        "color": "#B388C6",
+        "is_remote": true,
+        "step": 2,
+        "year": "柳州任上遥记",
+        "office": "遥记代作",
+        "place": "邕州马退山（遥记）",
+        "modern": "广西南宁",
+        "stage": "遥记邕州奇峰（非亲历节点）",
+        "polarity": "奇诡审美",
+        "works": "《邕州马退山茅亭记》",
+        "quote": "苍翠诡状，绮绾绣错（柳宗元未亲至，仅在柳州遥记）。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.601,
+          25.527
+        ]
+      },
+      "properties": {
+        "author": "刘禹锡",
+        "trip_label": "刘禹锡（815贬连州）",
+        "era": "中唐",
+        "color": "#C96A22",
+        "is_remote": false,
+        "step": 1,
+        "year": "815年春",
+        "office": "连州刺史（赴任）",
+        "place": "湘南道州",
+        "modern": "湖南永州道县",
+        "stage": "由播州改授连州南下",
+        "polarity": "贬途南行",
+        "works": "赴连道中",
+        "quote": "赖柳宗元愿以柳易播，改授连州刺史，经湘南赴任。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.38,
+          25.12
+        ]
+      },
+      "properties": {
+        "author": "刘禹锡",
+        "trip_label": "刘禹锡（815贬连州）",
+        "era": "中唐",
+        "color": "#C96A22",
+        "is_remote": false,
+        "step": 2,
+        "year": "815年春",
+        "office": "连州刺史（赴任）",
+        "place": "桂阳岭",
+        "modern": "湘粤交界桂阳岭",
+        "stage": "初越五岭",
+        "polarity": "惊叹荒险",
+        "works": "《度桂岭歌》",
+        "quote": "桂阳岭，下下复高高。人稀鸟兽骇，地远草木豪。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.381,
+          24.786
+        ]
+      },
+      "properties": {
+        "author": "刘禹锡",
+        "trip_label": "刘禹锡（815贬连州）",
+        "era": "中唐",
+        "color": "#C96A22",
+        "is_remote": false,
+        "step": 3,
+        "year": "815—819年",
+        "office": "连州刺史",
+        "place": "连州（海阳湖/吏隐亭）",
+        "modern": "广东清远连州",
+        "stage": "刺连五年（营建吏隐亭）",
+        "polarity": "由畏转安（他年买山）",
+        "works": "《连州刺史厅壁记》《吏隐亭述》《海阳湖别浩初师》",
+        "quote": "溪山尤物，城池为伍；他年买山处，似此得隳官。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.31,
+          25.117
+        ]
+      },
+      "properties": {
+        "author": "苏轼",
+        "trip_label": "苏轼（1094—1100惠→藤→鬼门关→儋）",
+        "era": "北宋",
+        "color": "#1F5E8C",
+        "is_remote": false,
+        "step": 1,
+        "year": "1094年九月",
+        "office": "宁远军节度副使",
+        "place": "大庾岭（梅关）—南雄",
+        "modern": "广东韶关南雄",
+        "stage": "过梅关入岭南",
+        "polarity": "从容度岭",
+        "works": "过岭诸诗",
+        "quote": "绍圣元年秋由江西虔州越梅关南雄进入广南东路。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.597,
+          24.81
+        ]
+      },
+      "properties": {
+        "author": "苏轼",
+        "trip_label": "苏轼（1094—1100惠→藤→鬼门关→儋）",
+        "era": "北宋",
+        "color": "#1F5E8C",
+        "is_remote": false,
+        "step": 2,
+        "year": "1094年九月",
+        "office": "惠州安置（赴任）",
+        "place": "韶州—清远峡",
+        "modern": "广东韶关/清远",
+        "stage": "沿浈水北江南下",
+        "polarity": "舟行观山",
+        "works": "《过南华寺》《峡山寺》",
+        "quote": "沿北江水路经韶州、英州、清远峡南下广州。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.264,
+          23.129
+        ]
+      },
+      "properties": {
+        "author": "苏轼",
+        "trip_label": "苏轼（1094—1100惠→藤→鬼门关→儋）",
+        "era": "北宋",
+        "color": "#1F5E8C",
+        "is_remote": false,
+        "step": 3,
+        "year": "1094年九月",
+        "office": "惠州安置（赴任）",
+        "place": "广州",
+        "modern": "广东广州",
+        "stage": "抵广州清赏蒲涧旋入东江",
+        "polarity": "清赏自适",
+        "works": "《广州蒲涧寺》",
+        "quote": "游广州蒲涧寺后沿东江东赴惠州。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.416,
+          23.112
+        ]
+      },
+      "properties": {
+        "author": "苏轼",
+        "trip_label": "苏轼（1094—1100惠→藤→鬼门关→儋）",
+        "era": "北宋",
+        "color": "#1F5E8C",
+        "is_remote": false,
+        "step": 4,
+        "year": "1094—1097年",
+        "office": "惠州安置",
+        "place": "惠州（白鹤峰/嘉祐寺）",
+        "modern": "广东惠州",
+        "stage": "寓居惠州三年（松风亭顿悟）",
+        "polarity": "彻底“可歇/可居”转折",
+        "works": "《到惠州谢表》《松风亭》《食荔枝》《众妙堂记》",
+        "quote": "此间有甚么歇不得处？日啖荔枝三百颗，不辞长作岭南人。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.914,
+          23.376
+        ]
+      },
+      "properties": {
+        "author": "苏轼",
+        "trip_label": "苏轼（1094—1100惠→藤→鬼门关→儋）",
+        "era": "北宋",
+        "color": "#1F5E8C",
+        "is_remote": false,
+        "step": 5,
+        "year": "1097年五月",
+        "office": "琼州别驾",
+        "place": "藤州（会弟苏辙）",
+        "modern": "广西梧州藤县",
+        "stage": "返广州溯西江经梧州抵藤州会苏辙",
+        "polarity": "兄弟同贬相慰",
+        "works": "《与子由同行》诸诗",
+        "quote": "绍圣四年再贬昌化军，溯西江至藤州与贬雷州之弟苏辙相会同行。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.326,
+          22.583
+        ]
+      },
+      "properties": {
+        "author": "苏轼",
+        "trip_label": "苏轼（1094—1100惠→藤→鬼门关→儋）",
+        "era": "北宋",
+        "color": "#1F5E8C",
+        "is_remote": false,
+        "step": 6,
+        "year": "1097年五月",
+        "office": "琼州别驾",
+        "place": "容州—北流鬼门关",
+        "modern": "广西玉林北流",
+        "stage": "兄弟同行亲越唐代死亡地标鬼门关",
+        "polarity": "淡然跨越鬼门关",
+        "works": "《行琼儋间》",
+        "quote": "坦然跨过《旧唐书》“十人九不还”之鬼门关，与初唐沈佺期形成跨代鲜明反差。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.097,
+          20.914
+        ]
+      },
+      "properties": {
+        "author": "苏轼",
+        "trip_label": "苏轼（1094—1100惠→藤→鬼门关→儋）",
+        "era": "北宋",
+        "color": "#1F5E8C",
+        "is_remote": false,
+        "step": 7,
+        "year": "1097年六月",
+        "office": "琼州别驾",
+        "place": "雷州—徐闻渡海",
+        "modern": "广东湛江雷州",
+        "stage": "别苏辙于雷州，自徐闻递角场渡海",
+        "polarity": "豁达渡海",
+        "works": "《伏波将军庙碑》",
+        "quote": "自徐闻渡琼州海峡赴海南，作《伏波将军庙碑》寄寓坦然无惧心境。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.365,
+          19.749
+        ]
+      },
+      "properties": {
+        "author": "苏轼",
+        "trip_label": "苏轼（1094—1100惠→藤→鬼门关→儋）",
+        "era": "北宋",
+        "color": "#1F5E8C",
+        "is_remote": false,
+        "step": 8,
+        "year": "1097—1100年",
+        "office": "昌化军安置",
+        "place": "儋耳（中和镇）",
+        "modern": "海南儋州中和镇",
+        "stage": "海外贬居三年（CHGIS古治中和镇）",
+        "polarity": "彻底田园化与工艺美学",
+        "works": "《飓风赋》《峻灵王庙碑》《春渚纪闻》造墨",
+        "quote": "负大瓢行歌于田间；创制“海南松煤，东坡法墨”，成就“黄州惠州儋州”平生功业。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.073,
+          25.928
+        ]
+      },
+      "properties": {
+        "author": "黄庭坚",
+        "trip_label": "黄庭坚（1104全→桂→柳→宜）",
+        "era": "北宋",
+        "color": "#147A6C",
+        "is_remote": false,
+        "step": 1,
+        "year": "1104年春",
+        "office": "除名羁管宜州",
+        "place": "全州",
+        "modern": "广西桂林全州",
+        "stage": "自湖南永州入桂",
+        "polarity": "行役南下",
+        "works": "赴宜州道中",
+        "quote": "崇宁三年春经全州、兴安灵渠进入广南西路。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.299,
+          25.274
+        ]
+      },
+      "properties": {
+        "author": "黄庭坚",
+        "trip_label": "黄庭坚（1104全→桂→柳→宜）",
+        "era": "北宋",
+        "color": "#147A6C",
+        "is_remote": false,
+        "step": 2,
+        "year": "1104年三月",
+        "office": "羁管宜州（途经）",
+        "place": "桂州",
+        "modern": "广西桂林",
+        "stage": "途经桂林（引入中原画学谱系）",
+        "polarity": "画学审美跃升",
+        "works": "《到桂州》",
+        "quote": "桂岭环城如雁荡，平地苍玉忽嶒峨。李成不在郭熙死，奈此百嶂千峰何。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.416,
+          24.325
+        ]
+      },
+      "properties": {
+        "author": "黄庭坚",
+        "trip_label": "黄庭坚（1104全→桂→柳→宜）",
+        "era": "北宋",
+        "color": "#147A6C",
+        "is_remote": false,
+        "step": 3,
+        "year": "1104年五月",
+        "office": "羁管宜州",
+        "place": "柳州（过境）",
+        "modern": "广西柳州",
+        "stage": "经柳州西赴宜州",
+        "polarity": "深入桂西",
+        "works": "赴宜州道中",
+        "quote": "沿柳江水陆西赴桂西宜州。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.637,
+          24.492
+        ]
+      },
+      "properties": {
+        "author": "黄庭坚",
+        "trip_label": "黄庭坚（1104全→桂→柳→宜）",
+        "era": "北宋",
+        "color": "#147A6C",
+        "is_remote": false,
+        "step": 4,
+        "year": "1104—1105年",
+        "office": "羁管宜州",
+        "place": "宜州",
+        "modern": "广西河池宜州",
+        "stage": "贬居宜州至卒",
+        "polarity": "器物雅化与江南梅信",
+        "works": "《虞美人·宜州见梅》《答许觉之惠桂花椰子茶盂》",
+        "quote": "天涯也有江南信。梅破知春近；炎丘椰木实，入用随茗碗。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.015,
+          25.77
+        ]
+      },
+      "properties": {
+        "author": "秦观",
+        "trip_label": "秦观（1097—1100桂→横→雷→藤）",
+        "era": "北宋",
+        "color": "#2E8B57",
+        "is_remote": false,
+        "step": 1,
+        "year": "1096—1097年",
+        "office": "监郴州酒税",
+        "place": "郴州（北站）",
+        "modern": "湖南郴州",
+        "stage": "自郴州徙编管横州",
+        "polarity": "哀婉启程",
+        "works": "《踏莎行·郴州旅舍》",
+        "quote": "绍圣四年自湖南郴州绕湘桂水道赴广西横州。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.299,
+          25.274
+        ]
+      },
+      "properties": {
+        "author": "秦观",
+        "trip_label": "秦观（1097—1100桂→横→雷→藤）",
+        "era": "北宋",
+        "color": "#2E8B57",
+        "is_remote": false,
+        "step": 2,
+        "year": "1098年",
+        "office": "编管横州（途经）",
+        "place": "桂州（过境南下）",
+        "modern": "广西桂林",
+        "stage": "经桂州顺桂江—浔郁水路南下",
+        "polarity": "水路南行",
+        "works": "南迁道中",
+        "quote": "循水路经桂州、浔州入郁江抵横州宁浦。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.266,
+          22.68
+        ]
+      },
+      "properties": {
+        "author": "秦观",
+        "trip_label": "秦观（1097—1100桂→横→雷→藤）",
+        "era": "北宋",
+        "color": "#2E8B57",
+        "is_remote": false,
+        "step": 3,
+        "year": "1098—1099年",
+        "office": "编管横州",
+        "place": "横州宁浦",
+        "modern": "广西南宁横州",
+        "stage": "编管横州（心理祛魅巅峰）",
+        "polarity": "理性祛魅里程碑",
+        "works": "《宁浦书事六首》《醉乡春》",
+        "quote": "鱼稻有如淮右，溪山宛类江南。自是迁臣多病，非干此地烟岚。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.097,
+          20.914
+        ]
+      },
+      "properties": {
+        "author": "秦观",
+        "trip_label": "秦观（1097—1100桂→横→雷→藤）",
+        "era": "北宋",
+        "color": "#2E8B57",
+        "is_remote": false,
+        "step": 4,
+        "year": "1099—1100年",
+        "office": "编管雷州",
+        "place": "雷州海康",
+        "modern": "广东湛江雷州",
+        "stage": "徙雷州与北归苏轼相会",
+        "polarity": "民族志白描与卜居美学",
+        "works": "《雷阳书事》《海康书事十首》",
+        "quote": "卜居近流水，小巢依嵚岑；冷静白描骆越祀房、虚市与海舶。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.914,
+          23.376
+        ]
+      },
+      "properties": {
+        "author": "秦观",
+        "trip_label": "秦观（1097—1100桂→横→雷→藤）",
+        "era": "北宋",
+        "color": "#2E8B57",
+        "is_remote": false,
+        "step": 5,
+        "year": "1100年八月",
+        "office": "放还北归",
+        "place": "藤州（光华亭）",
+        "modern": "广西梧州藤县",
+        "stage": "北归经容州卒于藤州光华亭",
+        "polarity": "清幽绝响",
+        "works": "《江月楼》",
+        "quote": "肯因炎尘暝空阔，直与江月同清幽。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.31,
+          25.117
+        ]
+      },
+      "properties": {
+        "author": "杨万里",
+        "trip_label": "杨万里（1180—1182梅关→广→梅）",
+        "era": "南宋",
+        "color": "#D48215",
+        "is_remote": false,
+        "step": 1,
+        "year": "1180年",
+        "office": "广东提举常平茶盐",
+        "place": "大庾岭（梅关）",
+        "modern": "广东韶关南雄",
+        "stage": "自江西吉水越梅关入广南东路",
+        "polarity": "明朗入岭",
+        "works": "《过梅岭》诸诗",
+        "quote": "淳熙七年以监司身份从容过梅关入粤。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.597,
+          24.81
+        ]
+      },
+      "properties": {
+        "author": "杨万里",
+        "trip_label": "杨万里（1180—1182梅关→广→梅）",
+        "era": "南宋",
+        "color": "#D48215",
+        "is_remote": false,
+        "step": 2,
+        "year": "1180—1182年",
+        "office": "广东提点刑狱",
+        "place": "韶州—清远峡",
+        "modern": "广东韶关/清远",
+        "stage": "沿北江巡行韶州、清远峡",
+        "polarity": "明快清丽",
+        "works": "《题望韶亭》《清远峡四首》",
+        "quote": "好山好水看不足；不知几滴珠，成此一川玉。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.264,
+          23.129
+        ]
+      },
+      "properties": {
+        "author": "杨万里",
+        "trip_label": "杨万里（1180—1182梅关→广→梅）",
+        "era": "南宋",
+        "color": "#D48215",
+        "is_remote": false,
+        "step": 3,
+        "year": "1180—1182年",
+        "office": "广东提点刑狱",
+        "place": "广州",
+        "modern": "广东广州",
+        "stage": "驻节广州（《南海集》）",
+        "polarity": "开阔明朗",
+        "works": "《登南州奇观》《南海集》",
+        "quote": "海边楼阁海边山，银竹初收霁日寒。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.416,
+          23.112
+        ]
+      },
+      "properties": {
+        "author": "杨万里",
+        "trip_label": "杨万里（1180—1182梅关→广→梅）",
+        "era": "南宋",
+        "color": "#D48215",
+        "is_remote": false,
+        "step": 4,
+        "year": "1181—1182年",
+        "office": "广东提点刑狱",
+        "place": "惠州—龙川",
+        "modern": "广东惠州/龙川",
+        "stage": "自广州经惠州东巡粤东",
+        "polarity": "由雅入瘴过渡",
+        "works": "《明发龙川二首》",
+        "quote": "山有浓岚水有氛，非烟非雾亦非云。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.122,
+          24.289
+        ]
+      },
+      "properties": {
+        "author": "杨万里",
+        "trip_label": "杨万里（1180—1182梅关→广→梅）",
+        "era": "南宋",
+        "color": "#D48215",
+        "is_remote": false,
+        "step": 5,
+        "year": "1182年",
+        "office": "广东提点刑狱",
+        "place": "长乐—程乡（梅州）",
+        "modern": "广东梅州",
+        "stage": "深入粤东梅州山区盆地",
+        "polarity": "局部毒雾实录（地域分化）",
+        "works": "《瘴雾》《入程乡县界》",
+        "quote": "长乐昏岚著地凝，程乡毒雾噀人腥。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.073,
+          25.928
+        ]
+      },
+      "properties": {
+        "author": "刘克庄",
+        "trip_label": "刘克庄（早年湘桂入桂林）",
+        "era": "南宋",
+        "color": "#263849",
+        "is_remote": false,
+        "step": 1,
+        "year": "嘉定间（早年）",
+        "office": "广西帅幕",
+        "place": "全州（入桂）",
+        "modern": "广西桂林全州",
+        "stage": "嘉定间走湘桂官道入静江府幕",
+        "polarity": "从容入桂",
+        "works": "入桂纪行",
+        "quote": "经湘桂官道入静江府帅幕，亲赏桂北山水。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.299,
+          25.274
+        ]
+      },
+      "properties": {
+        "author": "刘克庄",
+        "trip_label": "刘克庄（早年湘桂入桂林）",
+        "era": "南宋",
+        "color": "#263849",
+        "is_remote": false,
+        "step": 2,
+        "year": "嘉定间",
+        "office": "广西帅幕",
+        "place": "静江府（桂林）",
+        "modern": "广西桂林",
+        "stage": "幕职静江府（定格千峰环野）",
+        "polarity": "山水典范定格",
+        "works": "《篸带亭》《伏波岩》《泛西湖》",
+        "quote": "上到青林杪，凭栏尽桂州。千峰环野立，一水抱城流。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.647,
+          24.513
+        ]
+      },
+      "properties": {
+        "author": "刘克庄",
+        "trip_label": "刘克庄（淳祐闽粤入潮广）",
+        "era": "南宋",
+        "color": "#5D6D7E",
+        "is_remote": false,
+        "step": 3,
+        "year": "淳祐间（后期）",
+        "office": "广东提举",
+        "place": "莆田—漳州（闽粤界）",
+        "modern": "福建漳州/闽粤界",
+        "stage": "由闽入粤任广东提举",
+        "polarity": "闽广同圈",
+        "works": "《水调歌头·遣作岭头使》",
+        "quote": "自福建莆田循闽粤沿海官道从容入广南东路。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.622,
+          23.657
+        ]
+      },
+      "properties": {
+        "author": "刘克庄",
+        "trip_label": "刘克庄（淳祐闽粤入潮广）",
+        "era": "南宋",
+        "color": "#5D6D7E",
+        "is_remote": false,
+        "step": 4,
+        "year": "淳祐间",
+        "office": "广东提举",
+        "place": "潮州",
+        "modern": "广东潮州",
+        "stage": "经潮州巡视粤东",
+        "polarity": "民生关怀",
+        "works": "《送金潮州三首》",
+        "quote": "欲安瘴岭疮痍俗，暂辍天家肺腑亲。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.264,
+          23.129
+        ]
+      },
+      "properties": {
+        "author": "刘克庄",
+        "trip_label": "刘克庄（淳祐闽粤入潮广）",
+        "era": "南宋",
+        "color": "#5D6D7E",
+        "is_remote": false,
+        "step": 5,
+        "year": "淳祐间",
+        "office": "广东提举",
+        "place": "惠州—广州",
+        "modern": "广东广州",
+        "stage": "驻节广州（诙谐啖荔与番禺统府）",
+        "polarity": "日常雅化与治理担当",
+        "works": "《广州都试》《食早荔》《目眚》",
+        "quote": "自昔番禺统府雄；日啖荔枝三百颗，不知天罚一只眼。"
+      }
+    }
+  ]
+}
