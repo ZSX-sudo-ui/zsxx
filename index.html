@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>“瘴疠”的祛魅与“山水”的发现 · 唐宋岭南书写数字人文 WebGIS 平台</title>
+<link rel="stylesheet" href="assets/leaflet.css" />
+<script src="assets/leaflet.js"></script>
+<script src="assets/lingnan_gis_bundle.js"></script>
+<style>
+  :root {
+    --ink: #182530;
+    --ink-soft: #435565;
+    --paper: #F7F3E9;
+    --paper-card: #FCF9F2;
+    --panel: #FFFFFF;
+    --border: #DFD7C6;
+    --gold: #C29B57;
+    --gold-soft: #F6EFE0;
+    --jade: #197469;
+    --jade-bg: #EBF6F3;
+    --crimson: #B83B2E;
+    --crimson-bg: #FCEFEE;
+    --amber: #C67C1A;
+    --amber-bg: #FEF6E8;
+    --indigo: #235A87;
+    --indigo-bg: #EDF4FA;
+    --purple: #734284;
+    --sea: #D6E6EF;
+    --shadow: 0 4px 18px rgba(24, 37, 48, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", serif;
+    background: var(--paper);
+    color: var(--ink);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ===== Header: Song-Dynasty Ink & Gold Aesthetic ===== */
+  header {
+    background: linear-gradient(135deg, #13202B 0%, #1E3242 58%, #243B4D 100%);
+    color: #F7F3E9;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid var(--gold);
+    flex-shrink: 0;
+    gap: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.22);
+    z-index: 1000;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .seal {
+    width: 34px;
+    height: 34px;
+    border-radius: 5px;
+    background: var(--crimson);
+    border: 1.5px solid #E5B977;
+    color: #FBF7EE;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    place-items: center;
+    line-height: 1;
+    padding: 2px;
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.25);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    line-height: 1.28;
+    color: #FAF6EC;
+  }
+  .brand .sub {
+    font-size: 11px;
+    color: #C7D4DF;
+    margin-top: 2px;
+    letter-spacing: 0.2px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 1px solid rgba(255,255,255,0.20);
+    background: rgba(255,255,255,0.07);
+    color: #E7E1D4;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: rgba(194,155,87,0.25); border-color: rgba(194,155,87,0.65); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #CFA964 0%, #B88F48 100%);
+    color: #14212C;
+    font-weight: 700;
+    border-color: #E8CA8C;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.28);
+  }
+
+  /* ===== Main Workspace Layout ===== */
+  .workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+  .sidebar {
+    width: 375px;
+    max-width: 40vw;
+    background: var(--paper-card);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 2px 0 12px rgba(24,37,48,0.05);
+    z-index: 500;
+  }
+  .sidebar-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 13px 14px 18px;
+  }
+  .sidebar-scroll::-webkit-scrollbar { width: 6px; }
+  .sidebar-scroll::-webkit-scrollbar-thumb { background: #CFC6B4; border-radius: 3px; }
+
+  .sec-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px 12px;
+    margin-bottom: 11px;
+    box-shadow: 0 2px 6px rgba(24,37,48,0.035);
+  }
+  .sec-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #EFEAE0;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: var(--gold-soft);
+    color: #7D5C22;
+    font-weight: 600;
+    border: 1px solid #E4D2AF;
+  }
+
+  /* Buttons & Inputs */
+  .btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .btn {
+    border: 1px solid var(--border);
+    background: #FAF7F0;
+    color: var(--ink);
+    padding: 5.5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.18s;
+  }
+  .btn:hover { background: #EFE8D8; border-color: var(--gold); }
+  .btn-primary {
+    background: linear-gradient(135deg, #1B7A6E 0%, #145D54 100%);
+    color: #fff;
+    border-color: #145D54;
+    font-weight: 600;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-gold {
+    background: linear-gradient(135deg, #C79F56 0%, #AE843B 100%);
+    color: #16232D;
+    border-color: #AE843B;
+    font-weight: 700;
+  }
+  select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #FFFDF9;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-family: inherit;
+    margin-bottom: 6px;
+  }
+  label.chk {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.2px;
+    color: var(--ink-soft);
+    margin: 5px 0;
+    cursor: pointer;
+  }
+
+  /* Author chips */
+  .author-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .author-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #FAF8F3;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .author-chip:hover { border-color: var(--gold); background: #F5EFE2; }
+  .author-chip.checked {
+    background: #FFFDF8;
+    border-color: var(--gold);
+    box-shadow: inset 3px 0 0 var(--chip-col, #C29B57), 0 1px 4px rgba(0,0,0,0.06);
+    font-weight: 600;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .era-pill {
+    margin-left: auto;
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #EFEAE0;
+    color: #5C6B78;
+  }
+
+  /* Story / Reading Box */
+  .story-box {
+    background: #FBF8F1;
+    border: 1px solid #E3D8C2;
+    border-left: 3.5px solid var(--gold);
+    border-radius: 7px;
+    padding: 10px 11px;
+    font-size: 12.2px;
+    line-height: 1.6;
+  }
+  .story-box .meta {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .story-box .quote {
+    margin-top: 7px;
+    padding: 7px 9px;
+    background: #FFFFFF;
+    border-radius: 5px;
+    border: 1px dashed #DACDB5;
+    font-family: "KaiTi", "STKaiti", "FangSong", serif;
+    font-size: 13.5px;
+    color: #2B3A46;
+    line-height: 1.55;
+  }
+
+  /* Macro Distant Reading Mini Banner */
+  .macro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .macro-kpi {
+    background: #FAF6EC;
+    border: 1px solid #E5D9C3;
+    border-radius: 6px;
+    padding: 6px 5px;
+    text-align: center;
+  }
+  .macro-kpi .k-lbl { font-size: 10.5px; color: var(--ink-soft); }
+  .macro-kpi .k-val { font-size: 13.5px; font-weight: 700; color: var(--ink); margin: 2px 0; }
+  .macro-kpi .k-sub { font-size: 10px; color: var(--jade); font-weight: 600; }
+
+  /* Progress Bars */
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.8px;
+    margin: 6px 0 2px;
+    color: var(--ink-soft);
+  }
+  .bar-track {
+    height: 7px;
+    background: #ECE7DC;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.35s ease; }
+
+  /* Text List & Tags */
+  .scroll-list {
+    max-height: 280px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .text-item {
+    border: 1px solid #EAE3D5;
+    border-radius: 6px;
+    padding: 7px 9px;
+    background: #FFFDF9;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .text-item:hover { border-color: var(--gold); background: #FAF4E6; transform: translateX(2px); }
+  .t-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    gap: 6px;
+  }
+  .t-meta { font-size: 11px; color: #6B7B88; margin-top: 2px; }
+  .tag {
+    display: inline-block;
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tag-fear { background: var(--crimson-bg); color: var(--crimson); }
+  .tag-aes  { background: var(--jade-bg); color: var(--jade); }
+  .tag-med  { background: var(--amber-bg); color: var(--amber); }
+  .tag-home { background: var(--indigo-bg); color: var(--indigo); }
+  .tag-other{ background: #EEF0F2; color: #55636E; }
+
+  /* Module 4: City Cross-Dynasty Timeline Cards */
+  .city-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .city-btn {
+    border: 1px solid var(--border);
+    background: #FAF7F0;
+    border-radius: 7px;
+    padding: 7px 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: inherit;
+  }
+  .city-btn:hover { border-color: var(--gold); background: #F5EEDB; }
+  .city-btn.active {
+    background: linear-gradient(135deg, #1E3242 0%, #294357 100%);
+    color: #FAF6EC;
+    border-color: var(--gold);
+    box-shadow: 0 2px 8px rgba(24,37,48,0.22);
+  }
+  .city-btn .cn { font-size: 12.2px; font-weight: 700; display: block; }
+  .city-btn .cm { font-size: 10.5px; opacity: 0.78; margin-top: 2px; display: block; }
+
+  .timeline-wrap {
+    position: relative;
+    padding-left: 16px;
+    margin-top: 8px;
+  }
+  .timeline-wrap::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--crimson), var(--indigo), var(--jade));
+    border-radius: 2px;
+  }
+  .tl-item {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid #E5DEC9;
+    border-radius: 7px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    font-size: 11.8px;
+    line-height: 1.55;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -15px;
+    top: 12px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid #FFF;
+    box-shadow: 0 0 0 1.5px var(--gold);
+  }
+  .tl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+  .tl-era { font-weight: 700; color: var(--ink); font-size: 12.2px; }
+  .tl-quote {
+    margin-top: 4px;
+    padding: 5px 7px;
+    background: #FBF8F1;
+    border-radius: 4px;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 13px;
+    color: #2A3945;
+  }
+
+  /* ===== Map Container & Floating Overlays ===== */
+  .map-wrap {
+    flex: 1;
+    position: relative;
+    background: var(--sea);
+  }
+  #map {
+    width: 100%;
+    height: 100%;
+    background: var(--sea);
+  }
+
+  /* Floating Top-Right Dynasty Atlas Switcher (Inspired by Jiangshan-Map) */
+  .atlas-bar {
+    position: absolute;
+    top: 12px;
+    right: 54px;
+    z-index: 800;
+    background: rgba(252, 249, 242, 0.94);
+    backdrop-filter: blur(6px);
+    border: 1px solid #CBB994;
+    border-radius: 8px;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: var(--shadow);
+  }
+  .atlas-lbl {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #5C4924;
+    margin-right: 3px;
+  }
+  .atlas-btn {
+    border: 1px solid #DDD2BC;
+    background: #FFFDF8;
+    color: var(--ink-soft);
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s;
+  }
+  .atlas-btn:hover { border-color: var(--gold); color: var(--ink); }
+  .atlas-btn.active {
+    background: var(--ink);
+    color: #F6E6C2;
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* Floating Legend */
+  .floating-legend {
+    position: absolute;
+    bottom: 18px;
+    right: 14px;
+    z-index: 800;
+    background: rgba(252, 249, 242, 0.94);
+    backdrop-filter: blur(6px);
+    border: 1px solid #CBB994;
+    border-radius: 8px;
+    padding: 10px 13px;
+    box-shadow: var(--shadow);
+    font-size: 11.6px;
+    max-width: 285px;
+    line-height: 1.65;
+  }
+  .floating-legend h4 {
+    font-size: 12.2px;
+    color: var(--ink);
+    margin-bottom: 5px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #E6DDCA;
+  }
+  .leg-item { display: flex; align-items: center; gap: 7px; color: var(--ink-soft); }
+  .leg-swatch { width: 18px; height: 10px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+  .leg-circle { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+  /* Floating Attribution Footer */
+  .map-credit {
+    position: absolute;
+    bottom: 4px;
+    left: 10px;
+    z-index: 700;
+    background: rgba(252,249,242,0.85);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    color: #5D6C79;
+    border: 1px solid #E5DEC9;
+  }
+
+  /* Custom Leaflet Popups & Station Badges */
+  .leaflet-popup-content-wrapper {
+    background: #FCF9F2;
+    border: 1px solid #CBB994;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(24,37,48,0.18);
+  }
+  .leaflet-popup-content { margin: 10px 12px; font-size: 12px; line-height: 1.55; color: var(--ink); max-width: 295px; }
+  .pop-title { font-size: 13.5px; font-weight: 700; color: var(--ink); border-bottom: 1px solid #E6DDCA; padding-bottom: 4px; margin-bottom: 5px; }
+  .pop-quote { margin-top: 6px; padding: 6px 8px; background: #FFF; border-left: 3px solid var(--gold); font-family: "KaiTi", "STKaiti", serif; font-size: 13px; color: #283743; }
+  .pop-list { max-height: 180px; overflow-y: auto; margin-top: 5px; }
+  .pop-entry { padding: 4px 0; border-bottom: 1px dashed #E5DEC9; font-size: 11.5px; }
+  .station-badge {
+    width: 20px; height: 20px; border-radius: 50%;
+    color: #FFF; font-size: 10.5px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.8px solid #FFF;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.32);
+  }
+  .hist-label {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #6B522D;
+    text-shadow: 0 0 4px #F7F3E9, 0 0 4px #F7F3E9;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="seal"><span>岭</span><span>南</span><span>舆</span><span>图</span></div>
+    <div>
+      <h1>“瘴疠”的祛魅与“山水”的发现：唐宋岭南书写数字人文 GIS 平台</h1>
+      <div class="sub">中山大学大创项目（20262792） · 33.3万首全库远读 + 2000条A+B双层五维空间库 · 离线馆藏版</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchModule('m1', this)">① 八大文人编年轨迹</button>
+    <button class="tab-btn" onclick="switchModule('m2', this)">② 2000条时空分布与远读</button>
+    <button class="tab-btn" onclick="switchModule('m3', this)">③ 一岭两面医学地理</button>
+    <button class="tab-btn" onclick="switchModule('m4', this)">④ 同城跨代巅峰对比</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <aside class="sidebar">
+    <div class="sidebar-scroll">
+
+      <!-- ===== MODULE 1 CONTROLS ===== -->
+      <div id="ctrl-m1">
+        <div class="sec-card">
+          <div class="sec-title">八大核心入岭文人（按水陆驿道精校）<span class="badge">11段行程 · 42站</span></div>
+          <div id="author-grid" class="author-grid"></div>
+          <div class="btn-row">
+            <button class="btn" onclick="selectAllAuthors(true)">全选八家</button>
+            <button class="btn" onclick="filterEraAuthors('中唐')">仅中唐</button>
+            <button class="btn" onclick="filterEraAuthors('北宋')">仅北宋</button>
+            <button class="btn" onclick="filterEraAuthors('南宋')">仅南宋</button>
+            <button class="btn" onclick="selectAllAuthors(false)">清空</button>
+          </div>
+          <label class="chk" style="margin-top:8px;">
+            <input type="checkbox" id="m1-show-remote" checked onchange="renderModule1()" />
+            显示柳宗元遥记邕州虚线（标注非亲历）
+          </label>
+        </div>
+
+        <div class="sec-card">
+          <div class="sec-title">编年时空动态回放（答辩录屏推荐）<span class="badge">丝滑航迹</span></div>
+          <select id="play-author-select"></select>
+          <div class="btn-row">
+            <button id="btn-play" class="btn btn-primary" onclick="togglePlay()">▶ 播放编年轨迹</button>
+            <button class="btn" onclick="stepPlay()">⏭ 下一站</button>
+            <button class="btn" onclick="resetPlay()">↺ 恢复全景</button>
+          </div>
+        </div>
+
+        <div class="sec-card">
+          <div class="sec-title">当前节点编年细读<span class="badge">诗史互证</span></div>
+          <div id="story-box" class="story-box">
+            <div class="meta">点击地图任意站次徽章，或启动上方“编年轨迹回放”</div>
+            <div>已对照《韩昌黎诗系年集释》《苏轼年谱》与《唐宋文学编年地图》完成逐站水陆精校（含<b>韩愈819北江出海渡海赴潮</b>、<b>苏轼1097藤州会弟亲过鬼门关</b>、<b>柳宗元遥记邕州区分</b>）。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MODULE 2 CONTROLS ===== -->
+      <div id="ctrl-m2" class="hidden">
+        <div class="sec-card">
+          <div class="sec-title">第一层：33.3万首唐宋诗词全库宏观远读<span class="badge">大数据基线</span></div>
+          <div class="macro-grid">
+            <div class="macro-kpi">
+              <div class="k-lbl">全库涉瘴频次</div>
+              <div class="k-val">53.3→21.4</div>
+              <div class="k-sub">唐诗→宋词 ↓60%</div>
+            </div>
+            <div class="macro-kpi">
+              <div class="k-lbl">岭南含瘴率</div>
+              <div class="k-val">7.9%→3.6%</div>
+              <div class="k-sub">持续理性下行</div>
+            </div>
+            <div class="macro-kpi">
+              <div class="k-lbl">岭南风物/栖居</div>
+              <div class="k-val">3.8%→17.5%</div>
+              <div class="k-sub">暴涨 4.56 倍</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-card">
+          <div class="sec-title">第二层：2000条五维语料库时空筛选<span id="m2-count-badge" class="badge">2000条</span></div>
+          <select id="f-tier" onchange="renderModule2()">
+            <option value="ALL">全部数据层级（A级493条 + B级1,507条 = 2,000条）</option>
+            <option value="A">仅 A级·人工精读核心库（493条）</option>
+            <option value="B">仅 B级·全库消歧扩容库（1,507条）</option>
+          </select>
+          <input id="f-search" type="text" placeholder="检索作者 / 篇名 / 州县 / 关键词…" oninput="renderModule2()" style="width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:#FFFDF9;color:var(--ink);font-size:12px;margin-bottom:6px;font-family:inherit;" />
+          <select id="f-dynasty" onchange="renderModule2()">
+            <option value="ALL">全部朝代（含晋隋唐前源流）</option>
+            <option value="TANG_ALL">唐代至五代初（对比组A）</option>
+            <option value="SONG_ALL">北宋至南宋（对比组B）</option>
+            <option value="唐">仅唐代</option>
+            <option value="北宋">仅北宋</option>
+            <option value="两宋之交">仅两宋之交</option>
+            <option value="南宋">仅南宋（已扩容均衡）</option>
+          </select>
+          <select id="f-theme" onchange="renderModule2()">
+            <option value="ALL">全部主题极性</option>
+            <option value="瘴疠恐惧与畏避">瘴疠恐惧与畏避</option>
+            <option value="瘴疠祛魅与医史制度">瘴疠祛魅与医史制度</option>
+            <option value="山水发现与审美">山水发现与审美</option>
+            <option value="可居日常与民风">可居日常与民风</option>
+            <option value="风物博物与感怀">风物博物与感怀</option>
+          </select>
+          <select id="f-genre" onchange="renderModule2()">
+            <option value="ALL">全部五维文体</option>
+            <option value="诗词">诗词文献（1,500首）</option>
+            <option value="文赋">文赋文献（200篇）</option>
+            <option value="史部">史部典籍（180条）</option>
+            <option value="笔记">笔记文献（90条）</option>
+            <option value="医部">医部典籍（30条）</option>
+          </select>
+          <label class="chk"><input type="checkbox" id="f-precise" checked onchange="renderModule2()" /> 仅显示精确锚定州县（剔除泛岭南中心点）</label>
+          <label class="chk"><input type="checkbox" id="f-halo" checked onchange="renderModule2()" /> 叠加空间核密度光晕</label>
+          <div id="m2-stats" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="sec-card">
+          <div class="sec-title">筛选文献清单（点击飞至对应州县）<span class="badge">前80条预览</span></div>
+          <div id="m2-list" class="scroll-list"></div>
+        </div>
+      </div>
+
+      <!-- ===== MODULE 3 CONTROLS ===== -->
+      <div id="ctrl-m3" class="hidden">
+        <div class="sec-card">
+          <div class="sec-title">“一岭两面”医学地理叠置图层<span class="badge">梯度奥区</span></div>
+          <label class="chk"><input type="checkbox" id="m3-miasma-poly" checked onchange="renderModule3()" /> 医史重瘴带面层（昭/新/春/梅/廉/鬼门关）</label>
+          <label class="chk"><input type="checkbox" id="m3-aes-poly" checked onchange="renderModule3()" /> 无瘴山水与文教商埠核心区（桂/韶/清/广/惠/潮）</label>
+          <label class="chk"><input type="checkbox" id="m3-boundary" checked onchange="renderModule3()" /> 范成大1175年“桂林无瘴”地理划界线</label>
+          <label class="chk"><input type="checkbox" id="m3-song-rings" checked onchange="renderModule3()" /> 宋代山水/可居文献空间聚集圈</label>
+          <label class="chk"><input type="checkbox" id="m3-markers" checked onchange="renderModule3()" /> 医史典籍关键地标标注</label>
+        </div>
+
+        <div class="sec-card">
+          <div class="sec-title">医学地理关键节点考订<span class="badge">点击定位</span></div>
+          <div id="m3-list" class="scroll-list" style="max-height:380px;"></div>
+        </div>
+      </div>
+
+      <!-- ===== MODULE 4 CONTROLS (NEW! City Cross-Dynasty Comparison) ===== -->
+      <div id="ctrl-m4" class="hidden">
+        <div class="sec-card">
+          <div class="sec-title">六大岭南枢纽城市 · 跨朝代演进<span class="badge">编年对撞</span></div>
+          <div style="font-size:11.5px;color:var(--ink-soft);margin-bottom:8px;">借鉴《唐宋文学编年地图》与《江山时序》同城跨代视角，一键查看同一座岭南重镇如何完成“从泛化瘴乡到梯度奥区”的百年蜕变：</div>
+          <div id="city-grid" class="city-grid"></div>
+        </div>
+
+        <div class="sec-card">
+          <div class="sec-title" id="m4-city-title">城市跨代时间轴<span class="badge">唐→北宋→南宋</span></div>
+          <div id="m4-genealogy" style="font-size:11.5px;color:#7D5C22;background:#FAF5E8;padding:6px 8px;border-radius:5px;border:1px solid #E5D6B5;margin-bottom:7px;"></div>
+          <div id="m4-verdict" style="font-size:12px;font-weight:600;color:var(--jade);margin-bottom:6px;"></div>
+          <div id="m4-timeline" class="timeline-wrap"></div>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <main class="map-wrap">
+    <!-- Historical Dynasty Overlay Switcher (Inspired by Jiangshan-Map GPL-3.0) -->
+    <div class="atlas-bar">
+      <span class="atlas-lbl">历史政区底图：</span>
+      <button class="atlas-btn" onclick="setHistAtlas('none', this)">隐去</button>
+      <button class="atlas-btn" onclick="setHistAtlas('tang', this)">唐·岭南道</button>
+      <button class="atlas-btn active" onclick="setHistAtlas('beisong', this)">北宋·广南东西路</button>
+      <button class="atlas-btn" onclick="setHistAtlas('nansong', this)">南宋·广南州府</button>
+    </div>
+
+    <div id="map"></div>
+    <div id="floating-legend" class="floating-legend"></div>
+    <div class="map-credit">离线宣纸底图 ｜ 唐宋历史政区边界参考开源项目《江山时序》(DeanChensj/jiangshan-map, GPL-3.0) ｜ 对标《唐宋文学编年地图》</div>
+  </main>
+</div>
+
+<script>
+const D = window.LINGNAN_DATA;
+const map = L.map('map', { center: [23.25, 112.45], zoom: 6.4, zoomSnap: 0.25, zoomControl: true });
+
+// Offline Xuan-Paper Base Vector Layer
+const offlineBase = L.layerGroup([
+  L.geoJSON(D.provinces, { style: { fillColor: '#F6F1E5', color: '#A89F8D', weight: 1.0, fillOpacity: 1 } }),
+  L.geoJSON(D.cities,    { style: { fillColor: 'transparent', color: '#E0D8C7', weight: 0.45, fillOpacity: 0 } })
+]).addTo(map);
+
+const onlineLight = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution: 'CartoDB', maxZoom: 16 });
+const onlineTopo  = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}', { attribution: 'Esri Terrain', maxZoom: 12 });
+L.control.layers({ '宣纸古韵矢量底图（离线默认）': offlineBase, '现代浅色底图（需联网）': onlineLight, '高清山影地形图（需联网）': onlineTopo }, null, { position: 'topright' }).addTo(map);
+
+// Dedicated Layer Groups
+const histAtlasLayer = L.layerGroup().addTo(map);
+const dynLayer = L.layerGroup().addTo(map);
+const animLayer = L.layerGroup().addTo(map);
+
+// =========================================================================
+// HISTORICAL DYNASTY ATLAS OVERLAY (Tang / BeiSong / NanSong from Jiangshan-Map)
+// =========================================================================
+function setHistAtlas(mode, btn) {
+  document.querySelectorAll('.atlas-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  histAtlasLayer.clearLayers();
+  if (mode === 'none' || !D.histAtlas) return;
+
+  if (mode === 'tang') {
+    L.geoJSON(D.histAtlas.tang, {
+      style: f => {
+        const isLN = f.properties.title === '岭南道';
+        return {
+          fillColor: isLN ? '#D8A28C' : '#E7DEC9',
+          color: isLN ? '#9A4834' : '#B5A68C',
+          weight: isLN ? 2.0 : 1.0,
+          dashArray: isLN ? '6,4' : '3,4',
+          fillOpacity: isLN ? 0.22 : 0.08
+        };
+      },
+      onEachFeature: (f, layer) => {
+        if (f.properties.anchor) {
+          layer.bindTooltip(`唐代 · ${f.properties.title}`, { sticky: true });
+        }
+      }
+    }).addTo(histAtlasLayer);
+    L.marker([23.6, 111.4], { interactive: false, icon: L.divIcon({ className: 'hist-label', html: '唐 · 岭 南 道', iconSize: [120, 20] }) }).addTo(histAtlasLayer);
+  } else if (mode === 'beisong') {
+    L.geoJSON(D.histAtlas.beisong_lu, {
+      style: f => {
+        const t = f.properties.title;
+        if (t === '广南东路') return { fillColor: '#78AD98', color: '#2F6F59', weight: 1.8, dashArray: '6,4', fillOpacity: 0.16 };
+        if (t === '广南西路') return { fillColor: '#CCA272', color: '#8C6239', weight: 1.8, dashArray: '6,4', fillOpacity: 0.16 };
+        return { fillColor: 'transparent', color: '#BCB19C', weight: 0.9, dashArray: '3,4', fillOpacity: 0 };
+      },
+      onEachFeature: (f, layer) => layer.bindTooltip(`北宋 · ${f.properties.title}`, { sticky: true })
+    }).addTo(histAtlasLayer);
+    L.marker([24.25, 114.6], { interactive: false, icon: L.divIcon({ className: 'hist-label', html: '北宋 · 广南东路', iconSize: [130, 20] }) }).addTo(histAtlasLayer);
+    L.marker([23.65, 108.5], { interactive: false, icon: L.divIcon({ className: 'hist-label', html: '北宋 · 广南西路', iconSize: [130, 20] }) }).addTo(histAtlasLayer);
+  } else if (mode === 'nansong') {
+    L.geoJSON(D.histAtlas.nansong, {
+      style: { fillColor: '#6EA89C', color: '#27675C', weight: 1.2, dashArray: '4,3', fillOpacity: 0.14 },
+      onEachFeature: (f, layer) => layer.bindTooltip(`南宋政区 · ${f.properties.title}`, { sticky: true })
+    }).addTo(histAtlasLayer);
+  }
+}
+
+// =========================================================================
+// MODULE 1: Smooth Chronicle Trajectories for Core 8 Literati
+// =========================================================================
+const CORE8_META = [
+  { author: '韩愈', era: '中唐', color: '#B83B2E' },
+  { author: '柳宗元', era: '中唐', color: '#734284' },
+  { author: '刘禹锡', era: '中唐', color: '#C96A22' },
+  { author: '苏轼', era: '北宋', color: '#1F5E8C' },
+  { author: '黄庭坚', era: '北宋', color: '#147A6C' },
+  { author: '秦观', era: '北宋', color: '#2E8B57' },
+  { author: '杨万里', era: '南宋', color: '#D48215' },
+  { author: '刘克庄', era: '南宋', color: '#263849' }
+];
+const selectedAuthors = new Set(CORE8_META.map(x => x.author));
+let playTimer = null;
+let playStep = 0;
+
+function initModule1UI() {
+  const grid = document.getElementById('author-grid');
+  const sel = document.getElementById('play-author-select');
+  grid.innerHTML = '';
+  sel.innerHTML = '';
+  CORE8_META.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'author-chip checked';
+    div.dataset.author = item.author;
+    div.style.setProperty('--chip-col', item.color);
+    div.innerHTML = `<span class="dot" style="background:${item.color}"></span><span>${item.author}</span><span class="era-pill">${item.era}</span>`;
+    div.onclick = () => {
+      if (selectedAuthors.has(item.author)) { selectedAuthors.delete(item.author); div.classList.remove('checked'); }
+      else { selectedAuthors.add(item.author); div.classList.add('checked'); }
+      renderModule1();
+    };
+    grid.appendChild(div);
+
+    const opt = document.createElement('option');
+    opt.value = item.author;
+    opt.textContent = `${item.author}（${item.era}）`;
+    if (item.author === '苏轼') opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+function selectAllAuthors(on) {
+  selectedAuthors.clear();
+  if (on) CORE8_META.forEach(x => selectedAuthors.add(x.author));
+  document.querySelectorAll('.author-chip').forEach(ch => ch.classList.toggle('checked', on));
+  renderModule1();
+}
+
+function filterEraAuthors(era) {
+  selectedAuthors.clear();
+  CORE8_META.filter(x => x.era === era).forEach(x => selectedAuthors.add(x.author));
+  document.querySelectorAll('.author-chip').forEach(ch => ch.classList.toggle('checked', selectedAuthors.has(ch.dataset.author)));
+  renderModule1();
+}
+
+function renderModule1() {
+  dynLayer.clearLayers();
+  animLayer.clearLayers();
+  const showRem = document.getElementById('m1-show-remote').checked;
+
+  D.trajLines.features.forEach(f => {
+    const p = f.properties;
+    const baseAuth = p.author.replace('（遥记）', '');
+    if (!selectedAuthors.has(baseAuth)) return;
+    if (p.is_remote && !showRem) return;
+
+    const latlngs = f.geometry.coordinates.map(c => [c[1], c[0]]);
+    const dash = p.is_remote ? '3,6' : (p.era === '北宋' ? '8,5' : (p.era === '南宋' ? '10,4,2,4' : null));
+    // Soft white casing
+    if (!p.is_remote) {
+      L.polyline(latlngs, { color: '#FFFFFF', weight: 5.5, opacity: 0.65 }).addTo(dynLayer);
+    }
+    L.polyline(latlngs, {
+      color: p.color, weight: p.is_remote ? 2.2 : 3.2, opacity: 0.92, dashArray: dash
+    }).bindTooltip(`<b>${p.trip_label}</b><br/>廊道：${p.corridor}`, { sticky: true }).addTo(dynLayer);
+  });
+
+  D.trajNodes.features.forEach(f => {
+    const p = f.properties;
+    if (!selectedAuthors.has(p.author)) return;
+    if (p.is_remote && !showRem) return;
+    const [lon, lat] = f.geometry.coordinates;
+    const iconHtml = `<div class="station-badge" style="background:${p.color};${p.is_remote ? 'border-style:dashed;opacity:0.88;' : ''}">${p.is_remote ? '遥' : p.step}</div>`;
+    const m = L.marker([lat, lon], { icon: L.divIcon({ className: '', html: iconHtml, iconSize: [20, 20], iconAnchor: [10, 10] }) }).addTo(dynLayer);
+    m.bindTooltip(`${p.author} · ${p.place}（${p.year}）`, { direction: 'top', offset: [0, -8] });
+    m.bindPopup(`
+      <div class="pop-title">${p.trip_label} · ${p.place}</div>
+      <div><b>系年：</b>${p.year} ｜ <b>官职：</b>${p.office || p.era}</div>
+      <div><b>今地：</b>${p.modern} ｜ <b>阶段：</b>${p.stage}</div>
+      <div><b>认知极性：</b><span class="tag tag-aes">${p.polarity}</span></div>
+      <div><b>代表作品：</b>${p.works}</div>
+      <div class="pop-quote">${p.quote}</div>
+    `);
+    m.on('click', () => updateStoryBox(p));
+  });
+
+  document.getElementById('floating-legend').innerHTML = `
+    <h4>图例 · 八大文人真实水陆轨迹</h4>
+    <div class="leg-item"><span class="leg-swatch" style="background:#B83B2E;height:3px;"></span> 实线：中唐（韩愈双行程 / 柳宗元 / 刘禹锡）</div>
+    <div class="leg-item"><span class="leg-swatch" style="border-top:2.5px dashed #1F5E8C;height:0;"></span> 虚线：北宋（苏轼过鬼门关 / 黄庭坚 / 秦观）</div>
+    <div class="leg-item"><span class="leg-swatch" style="border-top:2.5px dotted #D48215;height:0;"></span> 点划线：南宋（杨万里 / 刘克庄双行程）</div>
+    <div class="leg-item"><span class="leg-swatch" style="border-top:2px dotted #B388C6;height:0;"></span> 细点线：柳宗元遥记邕州（非亲历）</div>
+  `;
+}
+
+function updateStoryBox(p) {
+  document.getElementById('story-box').innerHTML = `
+    <div class="meta">${p.trip_label} · ${p.place}</div>
+    <div><b>时间：</b>${p.year} ｜ <b>官职：</b>${p.office || p.era}</div>
+    <div><b>今地：</b>${p.modern} ｜ <b>极性：</b><span class="tag tag-aes">${p.polarity}</span></div>
+    <div><b>代表文本：</b>${p.works}</div>
+    <div class="quote">${p.quote}</div>
+  `;
+}
+
+function getPlayNodes() {
+  const auth = document.getElementById('play-author-select').value;
+  return D.trajNodes.features.filter(f => f.properties.author === auth && !f.properties.is_remote).sort((a,b) => a.properties.step - b.properties.step);
+}
+
+function drawPlayFrame(idx) {
+  const nodes = getPlayNodes();
+  if (!nodes.length) return;
+  const auth = nodes[0].properties.author;
+  selectedAuthors.clear();
+  selectedAuthors.add(auth);
+  document.querySelectorAll('.author-chip').forEach(ch => ch.classList.toggle('checked', ch.dataset.author === auth));
+  renderModule1();
+
+  animLayer.clearLayers();
+  const cur = nodes[idx];
+  const [lon, lat] = cur.geometry.coordinates;
+  const col = cur.properties.color;
+  L.circleMarker([lat, lon], { radius: 18, color: col, fillColor: col, fillOpacity: 0.22, weight: 2.2 }).addTo(animLayer);
+  L.circleMarker([lat, lon], { radius: 9, color: '#FFF', fillColor: col, fillOpacity: 1, weight: 2.2 }).addTo(animLayer)
+    .bindPopup(`
+      <div class="pop-title">${cur.properties.trip_label} · 第${cur.properties.step}站：${cur.properties.place}</div>
+      <div><b>系年：</b>${cur.properties.year} ｜ <b>官职：</b>${cur.properties.office || ''}</div>
+      <div><b>极性：</b><span class="tag tag-aes">${cur.properties.polarity}</span></div>
+      <div><b>代表作：</b>${cur.properties.works}</div>
+      <div class="pop-quote">${cur.properties.quote}</div>
+    `).openPopup();
+  map.flyTo([lat, lon], 7.4, { duration: 0.85 });
+  updateStoryBox(cur.properties);
+}
+
+function togglePlay() {
+  const btn = document.getElementById('btn-play');
+  if (playTimer) { clearInterval(playTimer); playTimer = null; btn.textContent = '▶ 播放编年轨迹'; return; }
+  const nodes = getPlayNodes();
+  playStep = 0;
+  drawPlayFrame(playStep);
+  btn.textContent = '⏸ 暂停回放';
+  playTimer = setInterval(() => {
+    playStep++;
+    if (playStep >= nodes.length) { clearInterval(playTimer); playTimer = null; btn.textContent = '▶ 重播编年轨迹'; return; }
+    drawPlayFrame(playStep);
+  }, 2600);
+}
+function stepPlay() {
+  if (playTimer) { clearInterval(playTimer); playTimer = null; document.getElementById('btn-play').textContent = '▶ 播放编年轨迹'; }
+  const nodes = getPlayNodes();
+  drawPlayFrame(playStep % nodes.length);
+  playStep = (playStep + 1) % nodes.length;
+}
+function resetPlay() {
+  if (playTimer) { clearInterval(playTimer); playTimer = null; document.getElementById('btn-play').textContent = '▶ 播放编年轨迹'; }
+  playStep = 0;
+  selectAllAuthors(true);
+  map.flyTo([23.25, 112.45], 6.4, { duration: 0.7 });
+}
+
+// =========================================================================
+// MODULE 2: 2000-Record Spatiotemporal Distribution
+// =========================================================================
+const themeColor = {
+  '瘴疠恐惧与畏避': '#B83B2E',
+  '瘴疠祛魅与医史制度': '#C67C1A',
+  '山水发现与审美': '#197469',
+  '可居日常与民风': '#235A87',
+  '风物博物与感怀': '#7B8A94'
+};
+
+function renderModule2() {
+  dynLayer.clearLayers();
+  animLayer.clearLayers();
+  const ftier = document.getElementById('f-tier').value;
+  const fsearch = (document.getElementById('f-search').value || '').trim();
+  const fdyn = document.getElementById('f-dynasty').value;
+  const fth = document.getElementById('f-theme').value;
+  const fgen = document.getElementById('f-genre').value;
+  const fprec = document.getElementById('f-precise').checked;
+  const fhalo = document.getElementById('f-halo').checked;
+
+  const filtered = D.points.features.filter(f => {
+    const p = f.properties;
+    const tierStr = p.data_tier || 'A级·人工精读核心';
+    if (ftier === 'A' && !tierStr.includes('A级')) return false;
+    if (ftier === 'B' && !tierStr.includes('B级')) return false;
+    if (fsearch && !(`${p.author} ${p.title} ${p.hist_place} ${p.modern_place} ${p.keywords} ${p.excerpt}`).includes(fsearch)) return false;
+    if (fprec && (p.precision.includes('泛岭南') || p.precision.includes('存疑'))) return false;
+    if (fdyn === 'TANG_ALL' && !['唐','五代宋初'].includes(p.dynasty)) return false;
+    else if (fdyn === 'SONG_ALL' && !['北宋','两宋之交','南宋','宋','元（追修宋史）'].includes(p.dynasty)) return false;
+    else if (!['ALL','TANG_ALL','SONG_ALL'].includes(fdyn) && p.dynasty !== fdyn) return false;
+    if (fth !== 'ALL' && p.theme_group !== fth) return false;
+    if (fgen !== 'ALL' && !p.genre.startsWith(fgen)) return false;
+    return true;
+  });
+
+  document.getElementById('m2-count-badge').textContent = `${filtered.length}条`;
+  const clusters = {};
+  const counts = { fear: 0, demyst: 0, aes: 0, home: 0, other: 0 };
+  filtered.forEach(f => {
+    const p = f.properties;
+    const [lon, lat] = f.geometry.coordinates;
+    const key = `${lon.toFixed(3)},${lat.toFixed(3)}`;
+    if (!clusters[key]) clusters[key] = { lon, lat, place: p.hist_place, modern: p.modern_place, items: [], c: { fear:0, demyst:0, aes:0, home:0, other:0 } };
+    clusters[key].items.push(p);
+    if (p.theme_group === '瘴疠恐惧与畏避') { counts.fear++; clusters[key].c.fear++; }
+    else if (p.theme_group === '瘴疠祛魅与医史制度') { counts.demyst++; clusters[key].c.demyst++; }
+    else if (p.theme_group === '山水发现与审美') { counts.aes++; clusters[key].c.aes++; }
+    else if (p.theme_group === '可居日常与民风') { counts.home++; clusters[key].c.home++; }
+    else { counts.other++; clusters[key].c.other++; }
+  });
+
+  Object.values(clusters).forEach(cl => {
+    const n = cl.items.length;
+    const aesSum = cl.c.aes + cl.c.home;
+    let col = '#7B8A94';
+    if (fth !== 'ALL') col = themeColor[fth];
+    else if (cl.c.fear > aesSum && cl.c.fear > 0) col = '#B83B2E';
+    else if (aesSum >= cl.c.fear && aesSum > 0) col = '#197469';
+    else if (cl.c.demyst > 0) col = '#C67C1A';
+
+    if (fhalo) {
+      L.circle([cl.lat, cl.lon], { radius: Math.min(125000, 18000 + Math.sqrt(n) * 8200), fillColor: col, color: 'transparent', fillOpacity: 0.20 }).addTo(dynLayer);
+    }
+    const r = Math.min(22, 5.2 + Math.sqrt(n) * 1.25);
+    const listHtml = cl.items.slice(0, 12).map(it =>
+      `<div class="pop-entry"><b>${it.author}</b>（${it.dynasty}·${it.genre}）《${it.title}》<br/><span style="color:#555">${it.excerpt.slice(0,55)}…</span></div>`
+    ).join('') + (n > 12 ? `<div style="color:#888;margin-top:4px;">……共 ${n} 条文献</div>` : '');
+
+    L.circleMarker([cl.lat, cl.lon], { radius: r, fillColor: col, color: '#FFF', weight: 1.5, fillOpacity: 0.9 }).bindPopup(`
+      <div class="pop-title">${cl.place}（今${cl.modern}） · ${n}条</div>
+      <div style="font-size:11.5px;color:#444;">恐惧/畏避 ${cl.c.fear} ｜ 祛魅/医史 ${cl.c.demyst} ｜ 山水/可居 ${aesSum}</div>
+      <div class="pop-list">${listHtml}</div>
+    `).addTo(dynLayer);
+  });
+
+  const tot = Math.max(1, filtered.length);
+  const pct = x => (x / tot * 100).toFixed(1);
+  document.getElementById('m2-stats').innerHTML = `
+    <div class="stat-row"><span>瘴疠恐惧与畏避</span><b>${counts.fear}条 (${pct(counts.fear)}%)</b></div>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct(counts.fear)}%;background:#B83B2E;"></div></div>
+    <div class="stat-row"><span>瘴疠祛魅与医史制度</span><b>${counts.demyst}条 (${pct(counts.demyst)}%)</b></div>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct(counts.demyst)}%;background:#C67C1A;"></div></div>
+    <div class="stat-row"><span>山水发现与审美</span><b>${counts.aes}条 (${pct(counts.aes)}%)</b></div>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct(counts.aes)}%;background:#197469;"></div></div>
+    <div class="stat-row"><span>可居日常与民风</span><b>${counts.home}条 (${pct(counts.home)}%)</b></div>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct(counts.home)}%;background:#235A87;"></div></div>
+  `;
+
+  const listEl = document.getElementById('m2-list');
+  listEl.innerHTML = '';
+  filtered.slice(0, 80).forEach(f => {
+    const p = f.properties;
+    const [lon, lat] = f.geometry.coordinates;
+    const tc = p.theme_group.includes('恐惧') ? 'tag-fear' : (p.theme_group.includes('山水') ? 'tag-aes' : (p.theme_group.includes('可居') ? 'tag-home' : (p.theme_group.includes('祛魅') ? 'tag-med' : 'tag-other')));
+    const div = document.createElement('div');
+    div.className = 'text-item';
+    div.innerHTML = `<div class="t-head"><span>${p.author}《${p.title.slice(0,20)}》</span><span class="tag ${tc}">${p.hist_place}</span></div>
+      <div class="t-meta">${(p.data_tier||'A级').slice(0,2)} · ${p.dynasty} · ${p.genre} · ${p.theme_group}</div>`;
+    div.onclick = () => {
+      map.flyTo([lat, lon], 8, { duration: 0.7 });
+      L.popup().setLatLng([lat, lon]).setContent(`
+        <div class="pop-title">${p.author}（${p.dynasty}）《${p.title}》</div>
+        <div><b>地点：</b>${p.hist_place}（今${p.modern_place}） · ${p.precision}</div>
+        <div><b>瘴疠极性：</b>${p.zhang_polarity} ｜ <b>山水层级：</b>${p.landscape_level}</div>
+        <div class="pop-quote">${p.excerpt}</div>
+      `).openOn(map);
+    };
+    listEl.appendChild(div);
+  });
+
+  document.getElementById('floating-legend').innerHTML = `
+    <h4>图例 · 2000条五维语料空间分布</h4>
+    <div class="leg-item"><span class="leg-circle" style="background:#B83B2E;"></span> 瘴疠恐惧与畏避为主</div>
+    <div class="leg-item"><span class="leg-circle" style="background:#197469;"></span> 山水发现与日常可居为主</div>
+    <div class="leg-item"><span class="leg-circle" style="background:#C67C1A;"></span> 医学祛魅与制度治理为主</div>
+    <div class="leg-item"><span class="leg-circle" style="background:#7B8A94;"></span> 风物博物与感怀为主（圆径∝条数）</div>
+  `;
+}
+
+// =========================================================================
+// MODULE 3: Medical Geography Miasma Zones vs. Landscape Hotspots
+// =========================================================================
+const heavyCities = new Set(['贺州市','云浮市','阳江市','梅州市','玉林市','北海市','茂名市','钦州市']);
+const aesCities   = new Set(['桂林市','惠州市','潮州市','广州市','韶关市','清远市']);
+
+function renderModule3() {
+  dynLayer.clearLayers();
+  animLayer.clearLayers();
+  const showMiasmaPoly = document.getElementById('m3-miasma-poly').checked;
+  const showAesPoly    = document.getElementById('m3-aes-poly').checked;
+  const showBound      = document.getElementById('m3-boundary').checked;
+  const showMarkers    = document.getElementById('m3-markers').checked;
+  const showRings      = document.getElementById('m3-song-rings').checked;
+
+  L.geoJSON(D.cities, {
+    style: f => {
+      const nm = f.properties.name;
+      if (showMiasmaPoly && heavyCities.has(nm)) return { fillColor: '#E5988A', color: '#B03A2E', weight: 1.3, fillOpacity: 0.55 };
+      if (showAesPoly && aesCities.has(nm)) return { fillColor: '#7DC2A5', color: '#117A65', weight: 1.3, fillOpacity: 0.55 };
+      return { fillColor: 'transparent', color: 'transparent', weight: 0, fillOpacity: 0 };
+    },
+    onEachFeature: (f, layer) => {
+      const nm = f.properties.name;
+      if (heavyCities.has(nm)) layer.bindTooltip(`${nm}（唐宋医史界定重瘴带）`, { sticky: true });
+      else if (aesCities.has(nm)) layer.bindTooltip(`${nm}（无瘴/山水定型与文教商埠核心）`, { sticky: true });
+    }
+  }).addTo(dynLayer);
+
+  if (showRings) {
+    const agg = {};
+    D.points.features.forEach(f => {
+      const p = f.properties;
+      if (p.precision.includes('泛岭南') || p.precision.includes('存疑')) return;
+      if (!['北宋','两宋之交','南宋','宋'].includes(p.dynasty)) return;
+      if (!['山水发现与审美','可居日常与民风'].includes(p.theme_group)) return;
+      const [lon, lat] = f.geometry.coordinates;
+      const k = `${lon.toFixed(2)},${lat.toFixed(2)}`;
+      if (!agg[k]) agg[k] = { lon, lat, n: 0, place: p.hist_place };
+      agg[k].n++;
+    });
+    Object.values(agg).forEach(a => {
+      L.circle([a.lat, a.lon], { radius: Math.min(115000, 16000 + Math.sqrt(a.n) * 7600), color: '#0E6251', weight: 1.8, fillColor: '#1ABC9C', fillOpacity: 0.14 })
+        .bindTooltip(`${a.place}：宋代山水/可居文本 ${a.n} 条`).addTo(dynLayer);
+    });
+  }
+
+  if (showBound) {
+    L.polyline([[24.86, 109.1], [24.86, 111.6]], { color: '#734284', weight: 2.8, dashArray: '7,6' })
+      .bindPopup('<div class="pop-title">范成大医学地理划界线（1175年）</div><div class="pop-quote">“瘴，二广惟桂林无之，自是而南，皆瘴乡矣。”——《桂海虞衡志·杂志》</div>')
+      .addTo(dynLayer);
+  }
+
+  const listEl = document.getElementById('m3-list');
+  listEl.innerHTML = '';
+  D.medGeo.features.forEach(f => {
+    const p = f.properties;
+    const [lon, lat] = f.geometry.coordinates;
+    const isHeavy = p.zone_type.includes('重瘴');
+    const isTrans = p.zone_type.includes('过渡');
+    const col = isHeavy ? '#B03A2E' : (isTrans ? '#C67C1A' : '#117A65');
+    if (showMarkers) {
+      L.circleMarker([lat, lon], { radius: isHeavy ? 8 : 9, fillColor: col, color: '#FFF', weight: 2, fillOpacity: 0.95 })
+        .bindTooltip(p.name, { direction: 'top' })
+        .bindPopup(`<div class="pop-title">${p.name}</div><div><b>今地：</b>${p.modern} ｜ <b>属性：</b>${p.level}</div><div><b>出处：</b>${p.source}</div><div class="pop-quote">${p.desc}</div>`)
+        .addTo(dynLayer);
+    }
+    const div = document.createElement('div');
+    div.className = 'text-item';
+    div.innerHTML = `<div class="t-head"><span>${p.name}</span><span class="tag ${isHeavy?'tag-fear':(isTrans?'tag-med':'tag-aes')}">${p.level}</span></div><div class="t-meta">${p.source}</div>`;
+    div.onclick = () => {
+      map.flyTo([lat, lon], 8, { duration: 0.7 });
+      L.popup().setLatLng([lat, lon]).setContent(`<div class="pop-title">${p.name}</div><div><b>今地：</b>${p.modern}</div><div><b>出处：</b>${p.source}</div><div class="pop-quote">${p.desc}</div>`).openOn(map);
+    };
+    listEl.appendChild(div);
+  });
+
+  document.getElementById('floating-legend').innerHTML = `
+    <h4>图例 · “梯度奥区”医学地理叠置</h4>
+    <div class="leg-item"><span class="leg-swatch" style="background:#E5988A;border:1px solid #B03A2E;"></span> 医史重瘴带（大法场/炎疠/鬼门关）</div>
+    <div class="leg-item"><span class="leg-swatch" style="background:#7DC2A5;border:1px solid #117A65;"></span> 无瘴山水与文教商埠核心区</div>
+    <div class="leg-item"><span class="leg-swatch" style="border-top:2.5px dashed #734284;height:0;"></span> 范成大“桂林无瘴”地理划界</div>
+    <div class="leg-item"><span class="leg-circle" style="border:2px solid #0E6251;background:rgba(26,188,156,0.2);"></span> 宋代山水/可居文献聚集圈</div>
+  `;
+}
+
+// =========================================================================
+// MODULE 4: City Cross-Dynasty Comparison (Inspired by Chronicle Map & Jiangshan-Map)
+// =========================================================================
+let activeCityId = 'guilin';
+
+function initModule4UI() {
+  const grid = document.getElementById('city-grid');
+  grid.innerHTML = '';
+  D.cityChronicles.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'city-btn' + (c.id === activeCityId ? ' active' : '');
+    btn.dataset.id = c.id;
+    btn.innerHTML = `<span class="cn">${c.name.split('（')[0]}</span><span class="cm">${c.modern}</span>`;
+    btn.onclick = () => { activeCityId = c.id; renderModule4(true); };
+    grid.appendChild(btn);
+  });
+}
+
+function renderModule4(fly) {
+  dynLayer.clearLayers();
+  animLayer.clearLayers();
+  document.querySelectorAll('.city-btn').forEach(b => b.classList.toggle('active', b.dataset.id === activeCityId));
+
+  let activeCity = D.cityChronicles[0];
+  D.cityChronicles.forEach(c => {
+    const isAct = c.id === activeCityId;
+    if (isAct) activeCity = c;
+    if (isAct) {
+      L.circleMarker([c.lat, c.lon], { radius: 22, color: '#C29B57', fillColor: '#C29B57', fillOpacity: 0.22, weight: 2.2 }).addTo(animLayer);
+    }
+    const m = L.circleMarker([c.lat, c.lon], {
+      radius: isAct ? 10 : 7.5,
+      color: '#FFF',
+      fillColor: isAct ? '#197469' : '#B89352',
+      weight: 2.2,
+      fillOpacity: 0.95
+    }).addTo(dynLayer);
+    m.bindTooltip(`<b>${c.name}</b><br/>${c.verdict}`, { direction: 'top' });
+    m.on('click', () => { activeCityId = c.id; renderModule4(true); });
+  });
+
+  if (fly) {
+    map.flyTo([activeCity.lat, activeCity.lon], 7.4, { duration: 0.8 });
+    L.popup().setLatLng([activeCity.lat, activeCity.lon]).setContent(`
+      <div class="pop-title">${activeCity.name}</div>
+      <div style="font-size:11.5px;color:#7D5C22;margin-bottom:4px;"><b>政区谱系：</b>${activeCity.genealogy}</div>
+      <div style="color:#197469;font-weight:600;">${activeCity.verdict}</div>
+    `).openOn(map);
+  }
+
+  document.getElementById('m4-city-title').innerHTML = `${activeCity.name}<span class="badge">${activeCity.timeline.length}阶段演进</span>`;
+  document.getElementById('m4-genealogy').innerHTML = `<b>古今地名谱系：</b>${activeCity.genealogy}`;
+  document.getElementById('m4-verdict').textContent = `核心蜕变：${activeCity.verdict}`;
+  document.getElementById('m4-timeline').innerHTML = activeCity.timeline.map(st => `
+    <div class="tl-item">
+      <div class="tl-head">
+        <span class="tl-era">${st.era} · ${st.tag}</span>
+        <span class="tag ${st.polarity.includes('恐惧') || st.polarity.includes('极恶') ? 'tag-fear' : 'tag-aes'}">${st.polarity}</span>
+      </div>
+      <div style="font-size:11.2px;color:#526473;"><b>代表人物：</b>${st.author} ｜ ${st.works}</div>
+      <div class="tl-quote">${st.quote}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('floating-legend').innerHTML = `
+    <h4>图例 · 同城跨代巅峰对比</h4>
+    <div class="leg-item"><span class="leg-circle" style="background:#197469;border:2px solid #C29B57;"></span> 当前聚焦岭南枢纽城市</div>
+    <div class="leg-item"><span class="leg-circle" style="background:#B89352;"></span> 其余可对比枢纽城市（点击切换）</div>
+    <div style="margin-top:4px;font-size:11px;color:#6A7885;">可配合顶部“历史政区底图”切换对比唐岭南道与宋广南路。</div>
+  `;
+}
+
+// =========================================================================
+// MODULE SWITCHER & BOOT
+// =========================================================================
+function switchModule(mod, btn) {
+  if (playTimer) { clearInterval(playTimer); playTimer = null; document.getElementById('btn-play').textContent = '▶ 播放编年轨迹'; }
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['m1','m2','m3','m4'].forEach(k => document.getElementById('ctrl-' + k).classList.toggle('hidden', k !== mod));
+  map.closePopup();
+  if (mod === 'm1') { map.flyTo([23.25, 112.45], 6.4, { duration: 0.6 }); renderModule1(); }
+  else if (mod === 'm2') { map.flyTo([23.0, 112.4], 6.4, { duration: 0.6 }); renderModule2(); }
+  else if (mod === 'm3') { map.flyTo([23.1, 112.5], 6.5, { duration: 0.6 }); renderModule3(); }
+  else { renderModule4(true); }
+}
+
+initModule1UI();
+initModule4UI();
+setHistAtlas('beisong', document.querySelector('.atlas-btn.active'));
+renderModule1();
+</script>
+</body>
+</html>
